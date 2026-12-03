@@ -1,7 +1,7 @@
-const CACHE_NAME = 'obanimistudio-os-v37-portfolio-cleanup';
+const CACHE_NAME = 'obanimistudio-os-v38-parish-enquiry';
 const APP_FILES = [
-  './', './index.html', './styles.css', './refinement.css?v=20261113-trust',
-  './premium-4k.css?v=20261109-master2', './services/', './privacy.html', './terms.html', './script.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './refinement.css?v=20261203-enquiry',
+  './premium-4k.css?v=20261109-master2', './services/', './privacy.html', './terms.html', './script.js?v=enquiry', './manifest.webmanifest',
   './assets/brand/obanimistudio-os-logo.svg',
   './assets/brand/responsive/obanimistudio-os-logo-320.avif',
   './assets/brand/responsive/obanimistudio-os-logo-320.webp',

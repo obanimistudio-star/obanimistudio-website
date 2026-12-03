@@ -129,3 +129,9 @@ html[data-theme="bright"] .proof-strip>div{background:#fffdf7}html[data-theme="b
 html[data-theme="cool"] .proof-strip>div{background:#0d3446}html[data-theme="cool"] .proof-strip{background:#3e7583;border-color:#3e7583}
 @media(max-width:980px){.proof-strip{margin-left:28px;margin-right:28px;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.proof-strip{margin-left:16px;margin-right:16px;padding:1px;grid-template-columns:1fr}.proof-strip>div{padding:20px}.work-section .project-card:nth-of-type(even) .project-visual{order:initial;transform:none}.project-visual{transform:none}}
+
+#enquiry-copy-fallback label { display: block; margin-bottom: 8px; }
+.enquiry-note a { text-decoration: underline; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .enquiry-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+}

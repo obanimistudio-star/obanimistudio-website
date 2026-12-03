@@ -16,6 +16,12 @@ function buildProjectEnquiry() {
 }
 if (enquiryForm) {
   const status = document.getElementById('enquiry-status');
+  const copyFallback = document.getElementById('enquiry-copy-fallback');
+  const copyText = document.getElementById('enquiry-copy-text');
+  enquiryForm.addEventListener('input', () => {
+    if (copyFallback) copyFallback.hidden = true;
+    status.textContent = '';
+  });
   enquiryForm.addEventListener('submit', event => {
     event.preventDefault();
     if (!enquiryForm.reportValidity()) return;
@@ -26,11 +32,19 @@ if (enquiryForm) {
   document.getElementById('copy-enquiry').addEventListener('click', async () => {
     if (!enquiryForm.reportValidity()) return;
     const enquiry = buildProjectEnquiry();
+    const preparedText = enquiry.subject + '\n\n' + enquiry.body;
     try {
-      await navigator.clipboard.writeText(enquiry.subject + '\n\n' + enquiry.body);
+      await navigator.clipboard.writeText(preparedText);
+      if (copyFallback) copyFallback.hidden = true;
       status.textContent = 'Copied. Paste your enquiry into an email to obanimistudio@gmail.com and press Send.';
     } catch (error) {
-      status.textContent = 'Copy is unavailable in this browser. You can select your project details and email them to obanimistudio@gmail.com.';
+      status.textContent = 'Select and copy the prepared enquiry, then paste it into an email to obanimistudio@gmail.com.';
+      if (copyFallback && copyText) {
+        copyText.value = preparedText;
+        copyFallback.hidden = false;
+        copyText.focus();
+        copyText.select();
+      }
     }
   });
 }
