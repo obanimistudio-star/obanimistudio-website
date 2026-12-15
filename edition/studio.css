@@ -46,8 +46,18 @@ p{margin:18px 0}
 [data-theme=cool] .art img{filter:hue-rotate(155deg) saturate(.65)}
 .art i{position:absolute;width:105%;height:61%;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:50%;transform:rotate(-33deg)}
 .art i+i{width:85%;height:101%;transform:rotate(35deg);opacity:.6}
-.art b{position:absolute;left:19%;top:12%;font:34px Georgia;color:var(--gold)}
-.art b:last-child{left:88%;top:76%;font-size:23px}
+.orbit{position:absolute;inset:2%;pointer-events:none;transform:rotate(-40deg)}
+.orbit b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font:34px/1 Georgia,serif;color:var(--gold);text-shadow:0 0 3px var(--bg)}
+.orbit b:last-child{top:100%;font-size:23px}
+.orbit-toggle{display:none;position:absolute;right:0;bottom:0;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;color:var(--muted);background:var(--bg)}
+.orbit-toggle:hover{color:var(--gold)}
+.art:not(.paused) .orbit-toggle path:last-child,.paused .orbit-toggle path:first-child{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .orbit-toggle:not([hidden]){display:grid;place-items:center}
+ .art.ready .orbit{animation:orbit-stars 24s linear infinite}
+ .art.ready.paused .orbit{animation-play-state:paused}
+ @keyframes orbit-stars{from{transform:rotate(-40deg)}to{transform:rotate(320deg)}}
+}
 .row,.title{justify-content:space-between}
 .row,.section-heading{margin-bottom:32px}
 .filters,.switch{gap:8px}

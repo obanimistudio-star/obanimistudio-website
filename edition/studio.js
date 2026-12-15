@@ -107,3 +107,12 @@ if (enquiryForm) {
     }
   });
 }
+
+const artwork = $('.art');
+const orbitControl = $('.orbit-toggle');
+orbitControl.onclick = () => {
+  const paused = artwork.classList.toggle('paused');
+  orbitControl.setAttribute('aria-label', paused ? 'Resume star animation' : 'Pause star animation');
+};
+orbitControl.hidden = false;
+artwork.classList.add('ready');
