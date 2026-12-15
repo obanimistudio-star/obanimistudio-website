@@ -88,6 +88,43 @@ if (window.self !== window.top) {
       $('heading').textContent = isAdmin ? 'Administrator · Project management' : 'Your projects';
       $('dashboard').hidden = false;
       if (isAdmin) {
+        const inbox=node('details'), list=node('div');
+        inbox.append(node('summary','Project enquiries'), list);
+        $('admin').append(inbox);
+        let page=0, request=0;
+        async function loadInbox() {
+          const version=++request;
+          list.replaceChildren(node('p','Checking inbox…'));
+          const {data,error}=await db.from('studio_enquiries').select('id,created_at,email,brief,handled')
+            .order('created_at',{ascending:false}).order('id').range(page*10,page*10+10);
+          if (!current() || version!==request) return;
+          list.replaceChildren();
+          if (error) list.append(node('p','Inbox unavailable. Check your verified session and retry.'));
+          else if (!data.length) list.append(node('p','No enquiries here yet.'));
+          for (const item of (data||[]).slice(0,10)) {
+            const entry=node('article'), reply=node('a',item.email);
+            reply.href='mailto:'+encodeURIComponent(item.email).replace('%40','@');
+            const note=node('p',item.brief); note.className='activity';
+            const action=node('button',item.handled?'Reopen':'Mark handled');
+            action.onclick=async()=>{
+              action.disabled=true;
+              const result=await db.from('studio_enquiries').update({handled:!item.handled})
+                .eq('id',item.id).eq('handled',item.handled).select('id').single();
+              if (!current() || version!==request) return;
+              if(result.error){notice('Change unconfirmed. Refresh the inbox.');action.disabled=false;return;}
+              loadInbox();
+            };
+            entry.append(node('h3',(item.handled?'Handled':'Open')+' · '+new Date(item.created_at).toLocaleString('en-GB')),reply,note,action);
+            list.append(entry);
+          }
+          for(const [label,delta] of [['Newer',-1],['Refresh inbox',0],['Older',1]]) {
+            if((delta<0&&!page)||(delta>0&&!(data?.length>10))) continue;
+            const button=node('button',label);
+            button.onclick=()=>{page+=delta;loadInbox();};
+            list.append(button);
+          }
+        }
+        inbox.ontoggle=()=>{if(inbox.open) loadInbox();};
         const create = node('details'); create.append(node('summary', 'Create a project')); projectForm(create, null, values => db.from('client_projects').insert(values)); $('admin').append(create);
         const add = node('details'); add.append(node('summary', 'Register an invited client'));
         add.append(node('p', 'First invite this person privately in Supabase. Register their verified Auth user ID here. This does not send an invitation.'));

@@ -36,15 +36,17 @@
   }</script>
   <script>try{const t=localStorage.getItem('obanimistudio-theme');if(['dark','bright','cool'].includes(t))document.documentElement.dataset.theme=t;}catch(e){}</script>
 
-<link rel="stylesheet" href="edition/studio.css?v=0bc9a5fb">
-<script defer src="edition/studio.js"></script>
+<link rel="stylesheet" href="/edition/studio.css?v=39">
+<script defer src="/edition/common.js"></script>
+<script defer src="/portal/config.js"></script>
+<script defer src="/edition/studio.js?v=39"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main-content">Skip to content</a>
 <header>
  <a href="#top" class="logo"><img src="assets/brand/obanimistudio-os-logo.svg" width="48" height="48" alt="">Obanimi<span>Studio</span></a>
  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
- <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="/products/">Products</a><a href="#about">About</a></nav>
+ <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="/services/">Services</a><a href="#pricing">Pricing</a><a href="/products/">Products</a><a href="/music/">Music</a><a href="#about">About</a></nav>
  <label class="mode"><span aria-hidden="true">◐</span><select id="appearance-theme" aria-label="Appearance"><option value="dark">Dark</option><option value="bright">Bright</option><option value="cool">Cool</option></select></label>
  <a class="button primary" href="#enquiry">Let’s talk <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></span></a>
 </header>
@@ -82,7 +84,7 @@
  </div><p id="result" class="sr" role="status"></p>
  <dialog aria-labelledby="case-title"><div class="row"><h3 id="case-title"></h3><button class="close" aria-label="Close project">×</button></div>
  <div class="switch"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div>
- <div class="screen"><img alt=""></div><div id="story"></div></dialog>
+ <div class="screen"><img alt=""></div><div id="story"></div><button class="button" id="next-case">Next project →</button></dialog>
 </section>
 <section id="services"><div class="row"><h2>Studio <em>services</em></h2><a href="/services/">All services <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></a></div>
 <a class="service" data-type="1" href="#enquiry"><small>01</small><h3>Web design & launch</h3><p>Responsive sites with a clear route from the first visit to an enquiry.</p><span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></span></a>
@@ -95,7 +97,7 @@
         <article class="price-card recommended"><span class="popular-choice">Popular choice</span><p class="price-label">Professional organisation site</p><h3>From <strong>£750</strong></h3><p>For churches, community groups and established organisations.</p><ul><li>Professional multi-section website</li><li>Responsive design and launch</li><li>Two revision rounds included</li><li>Additional revisions or ongoing content updates quoted separately</li></ul><p class="domain-price">With custom-domain setup: £850–£1,150, plus domain fee.</p><a class="button primary" href="#enquiry" data-package>Request this package</a></article>
         <article class="price-card"><p class="price-label">Premium digital platform</p><h3>From <strong>£1,200</strong></h3><p>For larger multi-section platforms and tailored digital experiences.</p><ul><li>Expanded content structure</li><li>Purpose-led platform design</li><li>Launch and handover</li></ul><p class="domain-price">With custom-domain setup: £1,350–£2,250, plus domain fee.</p><a class="button secondary" href="#enquiry" data-package>Request this package</a></article>
       </div>
-      <div class="pricing-notes"><p><strong>Payment:</strong> 50% to begin, 25% after main design approval and 25% before final launch.</p><p>Custom domains normally cost £10–£25 per year. Extra pages, copywriting, urgent work, paid media and ongoing care are quoted separately.</p></div>
+      <div class="pricing-notes"><a class="button" href="/services/#estimate">Calculate payments →</a><p><strong>Payment:</strong> 50% to begin, 25% after main design approval and 25% before final launch.</p><p>Custom domains normally cost £10–£25 per year. Extra pages, copywriting, urgent work, paid media and ongoing care are quoted separately.</p></div>
     </section>
 
     
@@ -125,8 +127,10 @@
     </section>
 
     <section class="split" id="enquiry"><div><p class="eyebrow">Project enquiry</p><h2>Let’s build<br><em>something.</em></h2>
-<p>Choose a service and describe your idea. Review the draft in your email app before sending, or copy it into webmail.</p><a href="mailto:obanimistudio@gmail.com">obanimistudio@gmail.com</a></div><form class="enquiry-form" id="project-enquiry">
-        <label for="name">Your name (optional)</label><input id="name" maxlength="90" autocomplete="name"><label for="enquiry-type">Project type</label>
+<p>Choose a service and describe your idea. Send it to our private studio inbox or copy it for email.</p><a href="mailto:obanimistudio@gmail.com">obanimistudio@gmail.com</a></div><form class="enquiry-form" id="project-enquiry">
+        <label for="name">Your name (optional)</label><input id="name" maxlength="90" autocomplete="name"><label for="reply">Your email</label><input id="reply" type="email" required autocomplete="email" maxlength="254" pattern=".+@.+[.].+">
+        <input id="extra" tabindex="-1" aria-hidden="true" hidden autocomplete="off">
+        <label for="enquiry-type">Project type</label>
         <select id="enquiry-type" required><option value="">Select a service</option><option>Website design &amp; launch</option><option>Digital product or app</option><option>Branding, flyers &amp; graphics</option><option>Website maintenance &amp; support</option><option>Other creative project</option></select>
         <label for="enquiry-budget">Indicative budget</label>
         <select id="enquiry-budget"><option>Not sure yet</option><option>Under £350</option><option>£350–£749</option><option>£750–£1,199</option><option>£1,200+</option></select>
@@ -134,13 +138,13 @@
         <select id="enquiry-launch"><option>Flexible / not sure yet</option><option>Within one month</option><option>Within 1–3 months</option><option>More than three months away</option></select>
         <label for="enquiry-details">Project details</label>
         <textarea id="enquiry-details" rows="5" maxlength="2500" required placeholder="Tell us about your business or organisation, who the project is for, and what you want it to achieve."></textarea>
-        <div class="enquiry-actions"><button class="button primary" type="submit">Open email draft <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></button><button class="button secondary" type="button" id="copy-enquiry">Copy enquiry</button></div>
+        <div class="enquiry-actions"><button class="button primary" type="submit">Send enquiry <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></button><button class="button secondary" type="button" id="copy-enquiry">Copy enquiry</button></div>
         <p id="enquiry-status" role="status" aria-live="polite"></p>
         <div id="enquiry-copy-fallback" hidden>
           <label for="enquiry-copy-text">Copy this prepared enquiry</label>
           <textarea id="enquiry-copy-text" rows="7" readonly></textarea>
         </div>
-        <p class="enquiry-note">Your enquiry stays on this page until you choose how to send it. Please leave out sensitive information.</p>
+        <p class="enquiry-note">Sending stores your details in our <a href="/privacy.html">private inbox</a>. Please leave out sensitive information.</p>
       </form>
     </section>
 
