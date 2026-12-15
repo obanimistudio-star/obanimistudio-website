@@ -46,7 +46,18 @@
 @media(max-width:700px){.studio-christmas{margin:16px 16px 40px;padding:56px 26px 30px;grid-template-columns:1fr;gap:10px}.festive-art{max-width:310px;order:-1}.studio-christmas h2{font-size:2.5rem}}
 @media(prefers-reduced-motion:reduce){.studio-christmas *, .festive-snow{animation:none!important}}
 </style>
-</head>
+<style id="global-creative-edition">
+.hero h1{letter-spacing:-.055em;line-height:1.02;text-wrap:balance}
+.hero-copy{position:relative;z-index:1}
+.hero-text{max-width:53ch;line-height:1.75}
+.hero-brand{isolation:isolate}
+.hero-brand:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(ellipse,#c8a76a25,transparent 70%);z-index:-1;pointer-events:none}
+.project-visual{border-radius:20px;overflow:hidden;box-shadow:0 18px 45px #0002}
+.project-card .project-screen{min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.button,.project-visual,.service-card{transition:transform .22s ease,box-shadow .22s ease}
+@media(hover:hover) and (pointer:fine){.button:hover{transform:translateY(-2px)}.project-card:hover .project-visual{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.button,.project-visual,.service-card{transition:none!important;transform:none!important}}
+</style></head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
@@ -77,8 +88,8 @@
         <h1>Creativity with purpose.<br><span>Built for impact.</span></h1>
         <p class="hero-text">ObanimiStudio creates thoughtful websites, useful digital products and distinctive visual design for people, businesses and communities.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#work">Explore our work</a>
-          <a class="button secondary" href="#enquiry">Start a Project</a>
+          <a class="button primary" href="#enquiry">Start a Project</a>
+          <a class="button secondary" href="#work">Explore our work</a>
         </div>
       </div>
       <div class="hero-brand" aria-label="ObanimiStudio brand mark">
@@ -92,37 +103,7 @@
       </div>
     </section>
 
-    <section class="studio-christmas" id="christmas" aria-labelledby="christmas-title">
-<div class="festive-snow" aria-hidden="true"></div>
-<button type="button" class="festive-hide" aria-label="Hide Christmas feature" onclick="this.closest('section').hidden=true">Hide ×</button>
-<div><p class="eyebrow">OBANIMISTUDIO · CHRISTMAS COLLECTION 2026</p><h2>A little wonder.<br><em>A lot of Christmas joy.</em></h2><p>Make someone smile with a beautifully personalised Christmas card. Add your words, choose your style and send a little love.</p><a class="button primary" href="/christmas/">Create your free Christmas card ↗</a><small>A festive gift from ObanimiStudio · Free to personalise and download</small></div>
-<svg class="festive-art" viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="xmas-gold" x2="1" y2="1"><stop stop-color="#fff0c0"/><stop offset=".5" stop-color="#d8ac59"/><stop offset="1" stop-color="#a47b35"/></linearGradient><linearGradient id="xmas-red" x2="1" y2="1"><stop stop-color="#bc4550"/><stop offset="1" stop-color="#702738"/></linearGradient></defs>
-<circle cx="267" cy="126" r="91" fill="#fff2cc" opacity=".05"/><circle cx="267" cy="126" r="68" stroke="#d9bc76" opacity=".2"/>
-<g class="twinkle" stroke="#e8c780" stroke-linecap="round"><path d="M65 40v-14m0 62V74M41 57H27m76 0H89M48 40l-9-9m43 43 9 9M48 74l-9 9m43-43 9-9"/><circle cx="65" cy="57" r="4" fill="#ffe5a0"/></g>
-<g class="twinkle delay" stroke="#e8c780" opacity=".7"><path d="M367 190v-15m0 55v-15m-13-13h-15m55 0h-15m-21-9-9-9m27 27 9 9m-27-9-9 9m27-27 9-9"/></g>
-<path d="M45 261Q190 234 391 277" stroke="#d3b36e" stroke-dasharray="2 10" opacity=".5"/>
-<g stroke="url(#xmas-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="m199 159 31-14 23 7 17-23 16 1-7 13-20 23-30-2-20 17m30-17-5 25-14 7m35-32 17 18 15 1m-12-53-3-14m3 9 12-9m-11 4-8-10"/>
-<path d="m304 128 27-13 22 7 17-23 15 2-7 12-21 23-26-3-19 17m28-16-4 24-14 7m33-30 18 18 14 1m-10-53-4-14m4 8 11-8m-11 4-8-10"/>
-<path d="M172 183q78-68 161-62" stroke-width="1" opacity=".8"/>
-</g>
-<path d="M86 173h65l10 30h-66z" fill="url(#xmas-red)" stroke="#e5c481" stroke-width="2"/><path d="m90 207 5 13h76q14 0 17-13M102 204v15m50-15v15" stroke="url(#xmas-gold)" stroke-width="3" stroke-linecap="round"/>
-<path d="M111 173q-4-23 14-25 20 1 22 25" fill="#aa3744"/><circle cx="129" cy="143" r="11" fill="#f1cfaa"/><path d="m116 138 6-21 20 21" fill="#b9424d"/><path d="M118 138h23" stroke="#fff4e1" stroke-width="5" stroke-linecap="round"/><circle cx="122" cy="117" r="4" fill="#fff4e1"/><path d="M119 148q9 19 20-1" fill="#fff4e1"/>
-<path d="M65 294q155-20 303 5" stroke="#e3cc94" opacity=".4"/>
-<path d="M299 247v46q0 13-13 16l-22 6q-13 3-15-8-2-9 10-13l15-6v-41" fill="url(#xmas-red)" stroke="#e1bc77" stroke-width="2"/><path d="M272 247h30" stroke="#fff0d1" stroke-width="10"/>
-<path d="M340 253v35q0 11 11 14l17 5q11 3 13-7 1-8-9-11l-12-5v-31" fill="#2f675a" stroke="#e1bc77" stroke-width="2"/><path d="M338 253h24" stroke="#fff0d1" stroke-width="9"/>
-<path d="M274 227q42 20 87 6" stroke="#ddbd7b" stroke-width="1.5"/><path d="m170 64 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM318 49l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#eacb85"/>
-</svg></section>
-    <section class="studio-christmas" id="calendar-gift" aria-labelledby="calendar-gift-title">
-      <div>
-        <p class="eyebrow">A CHRISTMAS GIFT FROM OBANIMISTUDIO</p>
-        <h2 id="calendar-gift-title">Obanimi Calendar <em>2027</em></h2>
-        <p>A year of creativity, with original artwork for each month and bank holidays for England and Wales. Save the free PDF or print it in A4 landscape.</p>
-        <a class="button primary" href="https://obanimi-christmas.josewale1.chatgpt.site/assets/obanimi-calendar-2027.pdf">Get your free 2027 calendar (PDF)</a>
-      </div>
-      <img src="https://obanimi-christmas.josewale1.chatgpt.site/assets/obanimi-calendar-2027-cover.jpg" alt="Obanimi Calendar 2027 cover showing a mountain lake, an outdoor cinema and a racing scene" width="1500" height="1061" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;">
-    </section>
+    
     <section class="statement">
       <p>One studio. Many expressions.</p>
       <h2>Where creativity, technology and service meet.</h2>
@@ -255,7 +236,38 @@
     </section>
 
     <section class="contact-section"><p class="eyebrow">Request a quote</p><h2>Tell us what you would like to create.</h2><p>Share your idea, preferred timescale and budget range. We will reply with the clearest next step.</p><div class="contact-actions"><a class="contact-link" href="#enquiry">Request a Quote <span>↗</span></a><a class="contact-secondary" href="tel:+447449245130">Call +44 7449 245130</a><a class="contact-secondary" href="https://www.youtube.com/@ObanimiStudio" target="_blank" rel="noreferrer">Explore ObanimiStudio on YouTube</a></div></section>
-  </main>
+  <section class="section" aria-labelledby="studio-gifts-title"><div class="section-heading"><p class="eyebrow">From the studio</p><h2 id="studio-gifts-title">Free studio gifts.</h2></div><section class="studio-christmas" id="christmas" aria-labelledby="christmas-title">
+<div class="festive-snow" aria-hidden="true"></div>
+<button type="button" class="festive-hide" aria-label="Hide Christmas feature" onclick="this.closest('section').hidden=true">Hide ×</button>
+<div><p class="eyebrow">OBANIMISTUDIO · CHRISTMAS COLLECTION 2026</p><h2 id="christmas-title">A little wonder.<br><em>A lot of Christmas joy.</em></h2><p>Make someone smile with a beautifully personalised Christmas card. Add your words, choose your style and send a little love.</p><a class="button primary" href="/christmas/">Create your free Christmas card ↗</a><small>A festive gift from ObanimiStudio · Free to personalise and download</small></div>
+<svg class="festive-art" viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="xmas-gold" x2="1" y2="1"><stop stop-color="#fff0c0"/><stop offset=".5" stop-color="#d8ac59"/><stop offset="1" stop-color="#a47b35"/></linearGradient><linearGradient id="xmas-red" x2="1" y2="1"><stop stop-color="#bc4550"/><stop offset="1" stop-color="#702738"/></linearGradient></defs>
+<circle cx="267" cy="126" r="91" fill="#fff2cc" opacity=".05"/><circle cx="267" cy="126" r="68" stroke="#d9bc76" opacity=".2"/>
+<g class="twinkle" stroke="#e8c780" stroke-linecap="round"><path d="M65 40v-14m0 62V74M41 57H27m76 0H89M48 40l-9-9m43 43 9 9M48 74l-9 9m43-43 9-9"/><circle cx="65" cy="57" r="4" fill="#ffe5a0"/></g>
+<g class="twinkle delay" stroke="#e8c780" opacity=".7"><path d="M367 190v-15m0 55v-15m-13-13h-15m55 0h-15m-21-9-9-9m27 27 9 9m-27-9-9 9m27-27 9-9"/></g>
+<path d="M45 261Q190 234 391 277" stroke="#d3b36e" stroke-dasharray="2 10" opacity=".5"/>
+<g stroke="url(#xmas-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="m199 159 31-14 23 7 17-23 16 1-7 13-20 23-30-2-20 17m30-17-5 25-14 7m35-32 17 18 15 1m-12-53-3-14m3 9 12-9m-11 4-8-10"/>
+<path d="m304 128 27-13 22 7 17-23 15 2-7 12-21 23-26-3-19 17m28-16-4 24-14 7m33-30 18 18 14 1m-10-53-4-14m4 8 11-8m-11 4-8-10"/>
+<path d="M172 183q78-68 161-62" stroke-width="1" opacity=".8"/>
+</g>
+<path d="M86 173h65l10 30h-66z" fill="url(#xmas-red)" stroke="#e5c481" stroke-width="2"/><path d="m90 207 5 13h76q14 0 17-13M102 204v15m50-15v15" stroke="url(#xmas-gold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M111 173q-4-23 14-25 20 1 22 25" fill="#aa3744"/><circle cx="129" cy="143" r="11" fill="#f1cfaa"/><path d="m116 138 6-21 20 21" fill="#b9424d"/><path d="M118 138h23" stroke="#fff4e1" stroke-width="5" stroke-linecap="round"/><circle cx="122" cy="117" r="4" fill="#fff4e1"/><path d="M119 148q9 19 20-1" fill="#fff4e1"/>
+<path d="M65 294q155-20 303 5" stroke="#e3cc94" opacity=".4"/>
+<path d="M299 247v46q0 13-13 16l-22 6q-13 3-15-8-2-9 10-13l15-6v-41" fill="url(#xmas-red)" stroke="#e1bc77" stroke-width="2"/><path d="M272 247h30" stroke="#fff0d1" stroke-width="10"/>
+<path d="M340 253v35q0 11 11 14l17 5q11 3 13-7 1-8-9-11l-12-5v-31" fill="#2f675a" stroke="#e1bc77" stroke-width="2"/><path d="M338 253h24" stroke="#fff0d1" stroke-width="9"/>
+<path d="M274 227q42 20 87 6" stroke="#ddbd7b" stroke-width="1.5"/><path d="m170 64 3 10 10 3-10 3-3 10-3-10-10-3 10-3zM318 49l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#eacb85"/>
+</svg></section>
+    <section class="studio-christmas" id="calendar-gift" aria-labelledby="calendar-gift-title">
+      <div>
+        <p class="eyebrow">A CHRISTMAS GIFT FROM OBANIMISTUDIO</p>
+        <h2 id="calendar-gift-title">Obanimi Calendar <em>2027</em></h2>
+        <p>A year of creativity, with original artwork for each month and bank holidays for England and Wales. Save the free PDF or print it in A4 landscape.</p>
+        <a class="button primary" href="https://obanimi-christmas.josewale1.chatgpt.site/assets/obanimi-calendar-2027.pdf">Get your free 2027 calendar (PDF)</a>
+      </div>
+      <img src="https://obanimi-christmas.josewale1.chatgpt.site/assets/obanimi-calendar-2027-cover.jpg" alt="Obanimi Calendar 2027 cover showing a mountain lake, an outdoor cinema and a racing scene" width="1500" height="1061" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;">
+    </section></section>
+</main>
 
   <section id="analytics-preferences" class="section contact-section" aria-labelledby="analytics-heading" hidden>
     <h2 id="analytics-heading">Analytics preferences</h2>
