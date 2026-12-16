@@ -90,5 +90,26 @@ await count(`delete from public.project_members returning user_id`,0);
 await asUser(admin, ''); await count('select * from public.client_projects',0);
 await asUser(admin); await count('select * from public.client_projects',2);
 await asUser(bob); await count('select * from public.client_projects',1);
+await db.exec('reset role');
+await db.exec(await readFile(new URL('../migrations/003_studio_enquiries.sql',import.meta.url),'utf8'));
+await asUser(null);
+const send = value => `select public.submit_studio_enquiry('visitor@example.org','${value}')`;
+await denied("select public.submit_studio_enquiry('bad','test')");
+await denied(send(' '));
+await denied(send('x'.repeat(3201)));
+await denied('select * from public.studio_enquiries');
+await denied('truncate public.studio_enquiries');
+await denied("insert into public.studio_enquiries(email,brief) values('a','b')");
+for(const n of [1,1,2,3,4]) await count(send(n),1);
+await denied(send(5));
+for (const [id,level] of [[alice,'aal2'],[admin,'aal1']]) {
+ await asUser(id,level);
+ await count('select * from public.studio_enquiries',0);
+ await count('update public.studio_enquiries set handled=true returning id',0);
+}
+await asUser(admin);
+await count('update public.studio_enquiries set handled=true where not handled returning id',4);
+await denied("update public.studio_enquiries set brief='changed'");
+await denied('delete from public.studio_enquiries');
 await db.close();
 console.log(`${checks} disposable database security checks passed. No Supabase connection used.`);

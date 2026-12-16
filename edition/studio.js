@@ -1,38 +1,3 @@
-const $ = selector => document.querySelector(selector);
-const all = selector => [...document.querySelectorAll(selector)];
-$('#year').textContent = new Date().getFullYear();
-const mode = $('#appearance-theme');
-mode.value = document.documentElement.dataset.theme;
-function setMode() {
-  document.documentElement.dataset.theme = mode.value;
-  $('#browser-theme-color').content = {dark:'#0c0c0e',bright:'#fcf8f1',cool:'#061925'}[mode.value];
-}
-setMode();
-mode.onchange = () => {
-  setMode();
-  try { localStorage.setItem('obanimistudio-theme',mode.value); } catch {}
-};
-const menu = $('.menu'), nav = $('#nav');
-function toggle(open) {
-  nav.classList.toggle('open',open);
-  menu.setAttribute('aria-expanded',String(open));
-}
-menu.onclick = () => toggle(!nav.classList.contains('open'));
-document.addEventListener('click',e => { if (!menu.contains(e.target)) toggle(false); });
-document.addEventListener('focusin',e => { if (!e.target.closest('header')) toggle(false); });
-document.addEventListener('keydown',e => {
-  if (e.key==='Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); }
-});
-function press(group,selected) {
-  all(group+' button').forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
-}
-all('.filters button').forEach(button=>button.onclick=()=>{
-  press('.filters',button);
-  const filter=button.textContent;
-  all('[data-kind]').forEach(card=>card.hidden=filter!=='All' && filter!==card.dataset.kind);
-  const n=all('[data-kind]:not([hidden])').length;
-  $('#result').textContent=n+(n===1?' project':' projects');
-});
 const modal=$('dialog');
 let active;
 function view(button) {
@@ -48,7 +13,8 @@ all('.project').forEach(b=>b.onclick=()=>{
   $('#case-title').textContent=b.querySelector('.title').firstChild.textContent;
   $('#story').replaceChildren(active.querySelector('template').content.cloneNode(true));
   view(all('.switch button')[innerWidth<600?1:0]);
-  modal.showModal();
+  $("#next-case").hidden=all("[data-kind]:not([hidden])").length<2;
+  if(!modal.open) modal.showModal();
   modal.scrollTop=0;
 });
 $('.close').onclick=()=>modal.close();
@@ -64,7 +30,7 @@ all('[data-type],[data-package]').forEach(a=>a.onclick=()=>{
   $('#enquiry-budget').selectedIndex=i<0?0:i+2;
   $('#enquiry-type').dispatchEvent(new Event('input',{bubbles:true}));
 });
-// Prepare an enquiry locally; sending always happens in the visitor's email app.
+
 const enquiryForm = document.getElementById('project-enquiry');
 function buildProjectEnquiry() {
   const type = document.getElementById('enquiry-type').value;
@@ -81,17 +47,40 @@ if (enquiryForm) {
     if (copyFallback) copyFallback.hidden = true;
     status.textContent = '';
   });
-  enquiryForm.addEventListener('submit', event => {
+  enquiryForm.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!enquiryForm.reportValidity()) return;
-    const enquiry = buildProjectEnquiry();
-    window.location.href = 'mailto:obanimistudio@gmail.com?subject=' + encodeURIComponent(enquiry.subject) + '&body=' + encodeURIComponent(enquiry.body);
-    status.textContent = 'Continue in your email app and press Send. If it does not open, use Copy enquiry instead and email obanimistudio@gmail.com.';
+    const submit=enquiryForm.querySelector('[type=submit]');
+    if(submit.disabled || !enquiryForm.reportValidity() || $('#extra').value) return;
+    if(window.studioPreview){
+      status.textContent='Preview only. Your details passed validation. Nothing was sent.';
+      return;
+    }
+    const payload=JSON.stringify({reply:$('#reply').value.trim(),message:buildProjectEnquiry().body});
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    submit.disabled=true;
+    status.textContent='Sending to the studio…';
+    try {
+      const cfg=window.OBANIMI_PORTAL_CONFIG;
+      const response=await fetch(cfg.url+'/rest/v1/rpc/submit_studio_enquiry',{
+        method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},
+        body:payload,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'
+      });
+      if(!response.ok || await response.json()!==true) throw Error();
+      const unchanged=payload===JSON.stringify({reply:$('#reply').value.trim(),message:buildProjectEnquiry().body});
+      if(unchanged){enquiryForm.reset(); details.setCustomValidity('');copyFallback.hidden=true;}
+      status.textContent=unchanged?'Received by ObanimiStudio. We’ll reply by email.':'Original enquiry received. Your latest edits are still here.';
+    }catch{
+      status.textContent='Receipt unconfirmed. Your details are still here. Try again or copy your enquiry and email obanimistudio@gmail.com.';
+    }finally{
+      clearTimeout(timer);
+      submit.disabled=false;
+    }
   });
   document.getElementById('copy-enquiry').addEventListener('click', async () => {
     if (!enquiryForm.reportValidity()) return;
     const enquiry = buildProjectEnquiry();
-    const preparedText = enquiry.subject + '\n\n' + enquiry.body;
+    const preparedText = 'Reply to: '+$('#reply').value+'\n'+enquiry.subject + '\n\n' + enquiry.body;
     try {
       await navigator.clipboard.writeText(preparedText);
       if (copyFallback) copyFallback.hidden = true;
@@ -116,3 +105,18 @@ orbitControl.onclick = () => {
 };
 orbitControl.hidden = false;
 artwork.classList.add('ready');
+
+$('#next-case').onclick=()=>{
+  const shown=all('[data-kind]:not([hidden]) .project');
+  const next=shown[(shown.indexOf(active.querySelector('.project'))+1)%shown.length];
+  next.click();
+  $('.close').focus();
+};
+const params=new URLSearchParams(window.studioQuery||location.search);
+const choice=params.get('package');
+if(choice && /^[012]$/.test(choice)){
+  const custom=params.get('domain')==='1';
+  $('#enquiry-type').selectedIndex=choice==='2'?2:1;
+  $('#enquiry-budget').selectedIndex=custom&&choice==='1'?0:Number(choice)+2;
+  if(!details.value) details.value=packages[choice][0]+(custom?' with custom-domain setup':'')+' · '+estimate(choice,custom)+'\n';
+}
