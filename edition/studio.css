@@ -54,8 +54,8 @@ p{margin:18px 0}
 .orbit-toggle:focus-visible{outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
  .orbit-toggle:not([hidden]){display:grid;place-items:center}
- .art.ready .orbit{animation:orbit-stars 24s linear infinite}
- .art.ready.paused .orbit{animation-play-state:paused}
+ .art .orbit{animation:orbit-stars 16s linear infinite}
+ .art.paused .orbit{animation-play-state:paused}
  @keyframes orbit-stars{from{transform:rotate(-40deg)}to{transform:rotate(320deg)}}
 }
 .row,.title{justify-content:space-between}
