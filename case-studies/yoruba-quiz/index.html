@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover how ObanimiStudio designed and built Ṣé o mọ èdè Yorùbá?, an interactive Yoruba language, culture and knowledge quiz for web and Android testing.">
+  <meta name="theme-color" content="#090909" id="browser-theme-color">
+  <meta name="color-scheme" content="dark light">
+  <title>Ṣé o mọ èdè Yorùbá? Case Study | ObanimiStudio</title>
+  <link rel="canonical" href="https://obanimistudio.com/case-studies/yoruba-quiz/">
+  <link rel="icon" href="/assets/brand/obanimistudio-os-logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ObanimiStudio">
+  <meta property="og:title" content="Ṣé o mọ èdè Yorùbá? — Product Case Study">
+  <meta property="og:description" content="A Yoruba-first learning experience combining language, culture, play and thoughtful product design.">
+  <meta property="og:url" content="https://obanimistudio.com/case-studies/yoruba-quiz/">
+  <meta property="og:image" content="https://obanimistudio.com/edition/quiz-wide.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/edition/studio.css?v=39">
+  <script>try{const t=localStorage.getItem('obanimistudio-theme');if(['dark','bright','cool'].includes(t))document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script defer src="/edition/common.js"></script>
+  <style>
+    .case-hero{padding:clamp(7rem,14vw,12rem) clamp(1.25rem,6vw,6rem) 4rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(2rem,6vw,6rem);align-items:center;min-height:82vh}
+    .case-hero h1{font-size:clamp(3.6rem,9vw,8rem);line-height:.88;letter-spacing:-.065em;margin:.35rem 0 1.5rem;max-width:11ch}
+    .case-hero h1 em{color:var(--accent);font-style:italic}
+    .case-lead{font-size:clamp(1.08rem,2vw,1.45rem);line-height:1.65;max-width:42rem;color:var(--muted)}
+    .case-art{position:relative;padding:clamp(1rem,3vw,2rem)}
+    .case-art:before{content:"";position:absolute;inset:5% 0 0 5%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;transform:rotate(-7deg)}
+    .device-wide{display:block;position:relative;width:100%;border-radius:1.4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--text) 16%,transparent)}
+    .device-phone{position:absolute;right:-2%;bottom:-9%;width:28%;min-width:92px;border-radius:1.2rem;box-shadow:0 1.5rem 4rem rgba(0,0,0,.5);border:5px solid #111}
+    .case-nav{padding:0 clamp(1.25rem,6vw,6rem) 2rem}
+    .case-nav a{color:var(--muted)}
+    .case-section{padding:clamp(4rem,8vw,7rem) clamp(1.25rem,6vw,6rem)}
+    .case-grid{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:clamp(2rem,8vw,8rem)}
+    .case-grid h2,.case-outcome h2{font-size:clamp(2.5rem,5vw,5.2rem);line-height:.96;letter-spacing:-.05em;margin:.3rem 0}
+    .case-copy{font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.8;color:var(--muted)}
+    .case-copy strong{color:var(--text)}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:color-mix(in srgb,var(--text) 14%,transparent);margin-top:3rem}
+    .fact{background:var(--bg);padding:clamp(1.25rem,3vw,2.3rem)}
+    .fact strong{display:block;font-size:clamp(1.8rem,4vw,3.5rem);color:var(--accent);line-height:1}
+    .fact span{display:block;margin-top:.65rem;color:var(--muted)}
+    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+    .feature{padding:clamp(1.4rem,3vw,2.4rem);border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:1.1rem;background:color-mix(in srgb,var(--text) 3%,transparent)}
+    .feature b{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.7rem}
+    .feature h3{font-size:1.35rem;margin:0 0 .55rem}
+    .feature p{color:var(--muted);line-height:1.65;margin:0}
+    .case-outcome{margin:0 clamp(1.25rem,6vw,6rem) clamp(4rem,8vw,7rem);padding:clamp(2rem,6vw,5rem);border-radius:1.5rem;background:linear-gradient(135deg,#32110c,#812e11 58%,#d16b1b);color:#fff4db;position:relative;overflow:hidden}
+    .case-outcome:after{content:"?";position:absolute;right:3%;bottom:-25%;font-size:clamp(12rem,32vw,30rem);font-weight:800;line-height:1;opacity:.1}
+    .case-outcome p{font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.7;max-width:48rem;position:relative;z-index:1}
+    .case-outcome .actions{position:relative;z-index:1;margin-top:2rem}
+    .case-outcome .button{background:#fff4db;color:#271007;border-color:#fff4db}
+    .case-outcome .button.secondary{background:transparent;color:#fff4db}
+    .case-note{font-size:.9rem;color:var(--muted);margin-top:1.25rem}
+    @media(max-width:780px){.case-hero,.case-grid{grid-template-columns:1fr}.case-hero{padding-top:7rem;min-height:auto}.case-art{margin:1rem 0 2rem}.facts{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.device-phone{right:1%}}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#main-content">Skip to content</a>
+<header>
+  <a href="/" class="logo"><img src="/assets/brand/obanimistudio-os-logo.svg" width="48" height="48" alt="">Obanimi<span>Studio</span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/services/">Services</a><a href="/#pricing">Pricing</a><a href="/products/">Products</a><a href="/music/">Music</a><a href="/#about">About</a></nav>
+  <label class="mode"><span aria-hidden="true">◐</span><select id="appearance-theme" aria-label="Appearance"><option value="dark">Dark</option><option value="bright">Bright</option><option value="cool">Cool</option></select></label>
+  <a class="button primary" href="/#enquiry">Let's talk <span>↗</span></a>
+</header>
+
+<main id="main-content">
+  <div class="case-nav"><a href="/#work">← Back to selected work</a></div>
+  <section class="case-hero">
+    <div>
+      <p class="eyebrow">Featured product case study · Testing</p>
+      <h1>Ṣé o mọ <em>èdè Yorùbá?</em></h1>
+      <p class="case-lead">An original learning product that brings Yorùbá language, culture and general knowledge together through colourful, mobile-first play.</p>
+      <div class="actions"><a class="button primary" href="/yoruba-quiz/">Try the browser quiz <span>↗</span></a><a class="button" href="/products/#yoruba-quiz">View products</a></div>
+    </div>
+    <div class="case-art">
+      <img class="device-wide" src="/edition/quiz-wide.webp" width="1280" height="800" alt="Ṣé o mọ èdè Yorùbá? quiz shown on a desktop screen">
+      <img class="device-phone" src="/edition/quiz-phone.webp" width="390" height="830" alt="The quiz shown on a mobile phone">
+    </div>
+  </section>
+
+  <section class="case-section case-grid">
+    <div><p class="eyebrow">01 · The purpose</p><h2>Learning should feel alive.</h2></div>
+    <div class="case-copy">
+      <p>Many language-learning experiences feel like static worksheets. ObanimiStudio set out to create something more inviting: a focused quiz that respects Yorùbá orthography while making practice feel immediate, playful and rewarding.</p>
+      <p>The product needed to work comfortably on a phone, welcome learners at different confidence levels and combine language with culture, history and wider knowledge—without hiding the Yorùbá-first identity.</p>
+      <div class="facts">
+        <div class="fact"><strong>12</strong><span>learning categories presented in the product</span></div>
+        <div class="fact"><strong>3</strong><span>difficulty choices for children, families and advanced players</span></div>
+        <div class="fact"><strong>4</strong><span>lifelines available during a round</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section case-grid">
+    <div><p class="eyebrow">02 · Product thinking</p><h2>Yorùbá first. Clear for everyone.</h2></div>
+    <div class="case-copy">
+      <p>The interface leads in Yorùbá, supported by an optional English “How to play” guide. Large answer controls, visible progress, immediate feedback and a clear results screen reduce friction across mobile and desktop.</p>
+      <div class="feature-grid">
+        <article class="feature"><b>Choice</b><h3>Topic and difficulty</h3><p>Players can start quickly or choose a category and a level that suits their confidence.</p></article>
+        <article class="feature"><b>Momentum</b><h3>Timer and progress</h3><p>A visible timer, question count and score make every round easy to follow.</p></article>
+        <article class="feature"><b>Support</b><h3>Four lifelines</h3><p>50:50, audience help, extra time and question skip keep the experience playful.</p></article>
+        <article class="feature"><b>Reward</b><h3>Personal certificate</h3><p>Players can enter their name after a round and download a personalised achievement certificate.</p></article>
+        <article class="feature"><b>Return play</b><h3>Daily challenge</h3><p>A five-question daily option creates a lighter route back into the product.</p></article>
+        <article class="feature"><b>Reach</b><h3>Web and tester access</h3><p>The quiz runs in the browser and also supports approved Android tester access.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section case-grid">
+    <div><p class="eyebrow">03 · Design direction</p><h2>Culture without cliché.</h2></div>
+    <div class="case-copy">
+      <p>A deep navy foundation gives the interface focus, while warm orange, gold and multicolour accents create energy. Editorial display type carries the product title; clean interface type protects readability. The question-mark emblem, orbit lines and restrained motion give the product a recognisable visual language of its own.</p>
+      <p><strong>Accessibility considerations</strong> include clear labels, keyboard-friendly native controls, visible focus behaviour, readable answer sizes and a reduced-friction English instruction panel.</p>
+    </div>
+  </section>
+
+  <section class="case-outcome">
+    <p class="eyebrow">Current outcome</p>
+    <h2>A working product, ready to learn from real testing.</h2>
+    <p>Ṣé o mọ èdè Yorùbá? now brings product strategy, interface design, front-end development, cultural storytelling and certificate generation into one original ObanimiStudio experience. It is presented honestly as a testing-stage product while feedback and question quality continue to improve.</p>
+    <div class="actions"><a class="button" href="/yoruba-quiz/">Play the quiz <span>↗</span></a><a class="button secondary" href="/#enquiry">Discuss a digital product</a></div>
+    <p class="case-note">No usage figures or performance claims are presented until validated analytics and user research are available.</p>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="/"><img src="/assets/brand/obanimistudio-os-logo.svg" width="38" height="38" alt="">Obanimi<span>Studio</span></a>
+  <div><a href="/services/">Services</a> · <a href="/products/">Products</a> · <a href="/privacy.html">Privacy</a> · <a href="/accessibility.html">Accessibility</a></div>
+  <p>© <span id="year"></span> ObanimiStudio</p>
+</footer>
+</body>
+</html>
