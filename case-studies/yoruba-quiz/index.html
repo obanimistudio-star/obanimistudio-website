@@ -20,14 +20,18 @@
   <script>try{const t=localStorage.getItem('obanimistudio-theme');if(['dark','bright','cool'].includes(t))document.documentElement.dataset.theme=t;}catch(e){}</script>
   <script defer src="/edition/common.js"></script>
   <style>
-    .case-hero{padding:clamp(7rem,14vw,12rem) clamp(1.25rem,6vw,6rem) 4rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(2rem,6vw,6rem);align-items:center;min-height:82vh}
-    .case-hero h1{font-size:clamp(3.6rem,9vw,8rem);line-height:.88;letter-spacing:-.065em;margin:.35rem 0 1.5rem;max-width:11ch}
-    .case-hero h1 em{color:var(--accent);font-style:italic}
-    .case-lead{font-size:clamp(1.08rem,2vw,1.45rem);line-height:1.65;max-width:42rem;color:var(--muted)}
-    .case-art{position:relative;padding:clamp(1rem,3vw,2rem);isolation:isolate;overflow:visible;background:radial-gradient(circle at 72% 24%,rgba(66,245,230,.16),transparent 42%),linear-gradient(145deg,rgba(4,22,38,.9),rgba(16,20,48,.82));border:1px solid rgba(255,255,255,.1);border-radius:2rem;box-shadow:0 2.2rem 5.5rem rgba(0,0,0,.28)}
-    .case-art:before{content:"";position:absolute;inset:5% 0 0 5%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;transform:rotate(-7deg)}
-    .device-wide{display:block;position:relative;width:100%;border-radius:1.4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--text) 16%,transparent)}
-    .device-phone{position:absolute;right:-2%;bottom:-9%;width:28%;min-width:92px;border-radius:1.2rem;box-shadow:0 1.5rem 4rem rgba(0,0,0,.5);border:5px solid #111}
+    .case-hero{padding:clamp(5.5rem,9vw,9rem) clamp(1.25rem,5vw,5rem) clamp(3rem,6vw,5.5rem);display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;min-height:0}
+    .case-hero>div{min-width:0}
+    .case-hero h1{font-size:clamp(3.1rem,5.3vw,6.6rem);line-height:1.02;letter-spacing:-.055em;margin:.55rem 0 1.4rem;max-width:none;overflow-wrap:normal}
+    .case-hero h1>span,.case-hero h1 em{display:block}
+    .case-hero h1 em{color:var(--accent);font-style:italic;font-size:inherit}
+    .case-hero h1 .title-word{white-space:nowrap}
+    .case-lead{font-size:clamp(1.04rem,1.55vw,1.3rem);line-height:1.65;max-width:38rem;color:var(--muted)}
+    .case-art{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,23%);align-items:center;gap:clamp(.65rem,1.8vw,1.4rem);padding:clamp(1rem,2.8vw,2.2rem);isolation:isolate;overflow:hidden;background:radial-gradient(circle at 72% 24%,rgba(66,245,230,.16),transparent 42%),linear-gradient(145deg,rgba(4,22,38,.9),rgba(16,20,48,.82));border:1px solid rgba(255,255,255,.1);border-radius:2rem;box-shadow:0 2.2rem 5.5rem rgba(0,0,0,.28)}
+    .case-art:before{content:"";position:absolute;inset:5%;z-index:0;pointer-events:none;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;transform:rotate(-5deg)}
+    .device-wide,.device-phone{display:block;position:relative;z-index:1;width:100%;height:auto;max-width:100%;object-fit:contain}
+    .device-wide{border-radius:clamp(.65rem,1.4vw,1.4rem);box-shadow:0 1.5rem 3.5rem rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--text) 16%,transparent)}
+    .device-phone{border-radius:clamp(.65rem,1.25vw,1.15rem);box-shadow:0 1.2rem 3rem rgba(0,0,0,.5);border:3px solid #111}
     .case-nav{padding:0 clamp(1.25rem,6vw,6rem) 2rem}
     .case-nav a{color:var(--muted)}
     .case-section{padding:clamp(4rem,8vw,7rem) clamp(1.25rem,6vw,6rem)}
@@ -51,7 +55,9 @@
     .case-outcome .button{background:#fff4db;color:#271007;border-color:#fff4db}
     .case-outcome .button.secondary{background:transparent;color:#fff4db}
     .case-note{font-size:.9rem;color:var(--muted);margin-top:1.25rem}
-    @media(max-width:780px){.case-hero,.case-grid{grid-template-columns:1fr}.case-hero{padding-top:7rem;min-height:auto}.case-art{margin:1rem 0 2rem;padding:1rem 1rem 1.4rem;display:grid;place-items:center}.case-art:before{inset:2% 2% 1%;transform:rotate(-2deg)}.device-wide{width:100%;border-radius:1rem}.device-phone{position:relative;right:auto;bottom:auto;width:min(68%,250px);min-width:0;margin:-2.4rem auto 0;border-width:4px}.facts{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}}
+    @media(max-width:1180px){.case-hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:clamp(4rem,6vw,6rem)}.case-hero h1{font-size:clamp(3.1rem,6.5vw,5.7rem)}.case-art{width:100%;max-width:900px;justify-self:center}}
+    @media(max-width:780px){.case-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.case-hero{padding-top:3.5rem;gap:1.5rem}.case-hero h1{font-size:clamp(2.65rem,10.8vw,4rem);line-height:1.06}.case-art{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.15rem;border-radius:1.4rem;padding:.9rem}.case-art:before{inset:3%;transform:rotate(-2deg)}.device-wide{width:100%;border-radius:.7rem}.device-phone{width:min(58%,215px);border-width:3px}}
   </style>
 </head>
 <body id="top">
@@ -69,7 +75,7 @@
   <section class="case-hero">
     <div>
       <p class="eyebrow">Featured product case study · Testing</p>
-      <h1>Ṣé o mọ <em>èdè Yorùbá?</em></h1>
+      <h1><span>Ṣé o mọ</span> <em>èdè <span class="title-word">Yorùbá?</span></em></h1>
       <p class="case-lead">An original learning product that brings Yorùbá language, culture and general knowledge together through colourful, mobile-first play.</p>
       <div class="actions"><a class="button primary" href="/yoruba-quiz/">Try the browser quiz <span>↗</span></a><a class="button" href="/products/#yoruba-quiz">View products</a></div>
     </div>
