@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--bg:#0c0c0e;--card:#171719;--ink:#faf8f4;--muted:#bdbbc1;--gold:#efc578;--on:#19120b;--rule:#343436;--glow:#d8973424}
 [data-theme=bright]{color-scheme:light;--bg:#fcf8f1;--card:white;--ink:#201c17;--muted:#60574e;--gold:#8a4d08;--on:white;--rule:#d6cabc;--glow:#c5842b29}
-[data-theme=cool]{--bg:#061925;--card:#0e293b;--ink:#f3fcff;--muted:#b7d2e2;--gold:#75e3ed;--on:#051926;--rule:#294756;--glow:#33cde22b}
+[data-theme=cool]{--bg:#070d24;--card:#151f4c;--ink:#fcfbff;--muted:#d1daee;--gold:#c0d5ff;--on:#08132e;--rule:#394b86;--glow:#6784ff55}
 *{box-sizing:border-box}
 body{margin:auto;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif;max-width:1510px;padding:0 6%;overflow-wrap:anywhere}
 section,footer{border-top:1px solid var(--rule);padding:clamp(44px,5vw,82px) 0}
@@ -43,7 +43,15 @@ p{margin:18px 0}
 .lead{max-width:49ch;margin:26px 0 32px;font-size:clamp(17px,1.35vw,21px);line-height:1.55}
 .art{isolation:isolate;position:relative;display:grid;place-items:center;aspect-ratio:1;max-height:570px;width:100%;background:radial-gradient(ellipse,var(--glow),transparent 70%)}
 .art img{width:100%;height:auto;position:absolute;filter:drop-shadow(0 20px 20px #0003)}
-[data-theme=cool] .art img{filter:hue-rotate(155deg) saturate(.65)}
+[data-theme=cool] .art img{filter:hue-rotate(194deg) saturate(1.5) contrast(1.08) brightness(1.17) drop-shadow(0 12px 18px #02051899)}
+[data-theme=cool] body{background:radial-gradient(ellipse 70% 620px at 86% 320px,#263b9b 0%,#111d56 43%,transparent 100%),linear-gradient(135deg,#070d24 10%,#0a1236 70%,#141047 100%);background-repeat:no-repeat}
+[data-theme=cool] .hero h1 em{color:#e0e8ff}
+[data-theme=cool] .eyebrow{color:#a0bfff}
+[data-theme=cool] .art{background:radial-gradient(ellipse,#6784ff75 0%,#4b48d12e 42%,transparent 72%)}
+[data-theme=cool] .art i{border-color:#a3baff70}
+[data-theme=cool] .orbit b{color:#e9f0ff}
+[data-theme=cool] .button.primary{background:linear-gradient(110deg,#cce4ff,#a9bfff 62%,#cfc5ff);border-color:#c0d5ff;color:var(--on);box-shadow:0 3px 18px #7198ff55}
+[data-theme=cool] .button.primary:hover{background:var(--ink);color:var(--bg)}
 .art i{position:absolute;width:105%;height:61%;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:50%;transform:rotate(-33deg)}
 .art i+i{width:85%;height:101%;transform:rotate(35deg);opacity:.6}
 .orbit{position:absolute;inset:2%;pointer-events:none;transform:rotate(-40deg)}
@@ -238,3 +246,6 @@ button:disabled{cursor:wait;opacity:.75}
 /* Commercial pricing cards: keep calls to action aligned without changing other pages. */
 #creative-prices .price-card>.button,#website-care .price-card>.button{margin-top:auto}
 @media(min-width:761px){#creative-prices .price-card>h3{min-height:2.5em}}
+
+/* Protect the italic initial's overhang on narrow Sapphire viewports. */
+@media(max-width:760px){[data-theme=cool] .hero h1 em{display:inline-block;padding-inline-start:.13em}}
