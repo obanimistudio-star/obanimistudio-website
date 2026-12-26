@@ -5,7 +5,7 @@ const mode = $('#appearance-theme');
 mode.value = document.documentElement.dataset.theme;
 function setMode() {
   document.documentElement.dataset.theme = mode.value;
-  $('#browser-theme-color').content = {dark:'#0c0c0e',bright:'#fcf8f1',cool:'#061925'}[mode.value];
+  $('#browser-theme-color').content = {dark:'#0c0c0e',bright:'#fcf8f1',cool:'#070d24'}[mode.value];
 }
 setMode();
 mode.onchange = () => {
