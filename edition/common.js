@@ -2,10 +2,10 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 $('#year').textContent = new Date().getFullYear();
 const mode = $('#appearance-theme');
-mode.value = document.documentElement.dataset.theme;
+mode.value = document.documentElement.dataset.theme === 'bright' ? 'bright' : 'dark';
 function setMode() {
   document.documentElement.dataset.theme = mode.value;
-  $('#browser-theme-color').content = {dark:'#0c0c0e',bright:'#fcf8f1',cool:'#070d24'}[mode.value];
+  $('#browser-theme-color').content = {dark:'#0c0c0e',bright:'#fcf8f1'}[mode.value];
 }
 setMode();
 mode.onchange = () => {
