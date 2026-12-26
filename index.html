@@ -34,11 +34,11 @@
       {"@type":"ItemList","name":"Selected ObanimiStudio work","itemListElement":[{"@type":"ListItem","position":1,"name":"The Light of Jesus Parish website","url":"https://church.obanimistudio.com/"},{"@type":"ListItem","position":2,"name":"ObanimiStudio website","url":"https://obanimistudio.com/"},{"@type":"ListItem","position":3,"name":"Ṣé o mọ èdè Yorùbá? learning product","url":"https://obanimistudio.com/yoruba-quiz/"}]}
     ]
   }</script>
-  <script>try{const t=localStorage.getItem('obanimistudio-theme');if(['dark','bright','cool'].includes(t))document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>try{const t=localStorage.getItem('obanimistudio-theme');if(['dark','bright'].includes(t))document.documentElement.dataset.theme=t;else if(t==='cool'){document.documentElement.dataset.theme='dark';localStorage.setItem('obanimistudio-theme','dark');}}catch(e){}</script>
 
-<link rel="stylesheet" href="/edition/studio.css?v=41">
+<link rel="stylesheet" href="/edition/studio.css?v=42">
 <link rel="stylesheet" href="/brand-identity/brand.css?v=1">
-<script defer src="/edition/common.js?v=41"></script>
+<script defer src="/edition/common.js?v=42"></script>
 <script defer src="/portal/config.js"></script>
 <script defer src="/edition/studio.js?v=39"></script>
 </head>
@@ -48,7 +48,7 @@
  <a href="#top" class="logo"><img src="assets/brand/obanimistudio-os-logo.svg" width="48" height="48" alt="">Obanimi<span>Studio</span></a>
  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
  <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="/services/">Services</a><a href="#pricing">Pricing</a><a href="/products/">Products</a><a href="/music/">Music</a><a href="#about">About</a></nav>
- <label class="mode"><span aria-hidden="true">◐</span><select id="appearance-theme" aria-label="Appearance"><option value="dark">Dark</option><option value="bright">Bright</option><option value="cool">Sapphire</option></select></label>
+ <label class="mode"><span aria-hidden="true">◐</span><select id="appearance-theme" aria-label="Appearance"><option value="dark">Dark</option><option value="bright">Light</option></select></label>
  <a class="button primary" href="#enquiry">Let’s talk <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg></span></a>
 </header>
 <main id="main-content">
