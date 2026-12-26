@@ -246,3 +246,6 @@ button:disabled{cursor:wait;opacity:.75}
 /* Commercial pricing cards: keep calls to action aligned without changing other pages. */
 #creative-prices .price-card>.button,#website-care .price-card>.button{margin-top:auto}
 @media(min-width:761px){#creative-prices .price-card>h3{min-height:2.5em}}
+
+/* Protect the italic initial's overhang on narrow Sapphire viewports. */
+@media(max-width:760px){[data-theme=cool] .hero h1 em{display:inline-block;padding-inline-start:.13em}}
